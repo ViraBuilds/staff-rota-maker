@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staff Rota Maker — Free Offline Weekly Schedule</title>
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header no-print">
+<div class="container header-inner">
+<div>
+<h1>Staff Rota Maker</h1>
+<p class="subtitle">Free weekly schedule for salons, cafés &amp; small shops. No account, works offline, data stays in your browser.</p>
+</div>
+<div class="header-badge" aria-label="Pricing">$0 · Offline · Browser-only</div>
+</div>
+</header>
+<main class="container main-content">
+<div id="statusAnnouncer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="sampleBanner" class="banner banner-sample no-print" hidden>
+<div class="banner-text"><strong>Sample rota loaded (fictional names &amp; shifts)</strong> — edit anything to make it yours, or start with a blank rota.</div>
+<button type="button" id="startBlankBtn" class="btn btn-secondary btn-sm">Start blank</button>
+</div>
+<div id="readOnlyBanner" class="banner banner-readonly no-print" hidden>
+<div class="banner-text"><strong>Shared rota snapshot (read-only)</strong> — this link is a static snapshot, not live sync.</div>
+<button type="button" id="copyToEditorBtn" class="btn btn-primary btn-sm">Start your own copy</button>
+</div>
+<section class="panel controls-panel no-print" aria-label="Rota controls">
+<div class="controls-grid editor-only" id="editorControls">
+<div class="field"><label for="rotaTitleInput">Shop / Rota title</label><input type="text" id="rotaTitleInput" maxlength="80" placeholder="e.g. Oak &amp; Bean Café"></div>
+<div class="field"><label for="weekStartInput">Week starting (Mon)</label><input type="date" id="weekStartInput"></div>
+<div class="field field-actions"><span class="field-label-spacer" aria-hidden="true">Week actions</span><div class="btn-row"><button type="button" id="copyNextWeekBtn" class="btn btn-secondary">Copy to next week</button><button type="button" id="clearWeekBtn" class="btn btn-secondary">Clear week</button></div></div>
+</div>
+<div class="toolbar-row">
+<div class="btn-row">
+<button type="button" id="printBtn" class="btn btn-primary">Print / Save as PDF</button>
+<button type="button" id="whatsappBtn" class="btn btn-secondary">Copy as WhatsApp text</button>
+<button type="button" id="shareLinkBtn" class="btn btn-secondary editor-only">Copy share link</button>
+<button type="button" id="exportJsonBtn" class="btn btn-secondary editor-only">Export JSON</button>
+<label for="importJsonInput" class="btn btn-secondary editor-only file-btn" tabindex="0" role="button">Import JSON<input type="file" id="importJsonInput" accept=".json,application/json" class="sr-only"></label>
+</div>
+<span id="inlineFeedback" class="inline-feedback" aria-live="polite"></span>
+</div>
+<div id="shareLinkRow" class="share-row editor-only" hidden>
+<label for="shareLinkInput" class="sr-only">Read-only share link</label>
+<input type="text" id="shareLinkInput" readonly aria-label="Read-only share link">
+<button type="button" id="copyShareLinkBtn" class="btn btn-secondary btn-sm">Copy link</button>
+</div>
+<form id="addStaffForm" class="add-staff-form editor-only" novalidate>
+<div class="field"><label for="newStaffName">Staff name</label><input type="text" id="newStaffName" maxlength="50" placeholder="e.g. Maya Lin" required></div>
+<div class="field"><label for="newStaffRole">Role (optional)</label><input type="text" id="newStaffRole" maxlength="40" placeholder="e.g. Stylist, Barista"></div>
+<div class="field field-submit"><button type="submit" class="btn btn-primary">Add staff</button></div>
+</form>
+</section>
+<section id="fallbackCopyBox" class="panel fallback-copy no-print" hidden>
+<div class="fallback-header"><strong id="fallbackCopyTitle">Copy text below</strong><button type="button" id="closeFallbackBtn" class="btn btn-secondary btn-sm">Close</button></div>
+<textarea id="fallbackCopyTextarea" rows="6" readonly aria-label="Text to copy"></textarea>
+</section>
+<section class="print-header print-only" aria-hidden="true"><h2 id="printTitle">Weekly Staff Rota</h2><p id="printSubtitle"></p></section>
+<section class="summary-bar" aria-label="Weekly summary">
+<div class="summary-item"><span class="summary-label">Week</span><strong id="summaryWeekRange">—</strong></div>
+<div class="summary-item"><span class="summary-label">Total scheduled</span><strong id="summaryTotalHours">0h</strong></div>
+<div class="summary-item"><span class="summary-label">Staff</span><strong id="summaryStaffCount">0</strong></div>
+<div class="summary-item summary-warning" id="invalidSummaryItem" hidden><span class="summary-label">Invalid shifts excluded</span><strong id="summaryInvalid">0</strong></div>
+</section>
+<section class="panel rota-panel" aria-label="Weekly rota schedule">
+<div id="emptyState" class="empty-state" hidden><p>No staff added yet. Add your first team member above to start building this week's rota.</p></div>
+<div class="rota-scroll" id="rotaScroll">
+<table class="rota-table" id="rotaTable">
+<thead id="rotaGridHead"></thead>
+<tbody id="rotaGridBody"></tbody>
+<tfoot id="rotaGridFoot"></tfoot>
+</table>
+</div>
+</section>
+<section class="panel limits-panel no-print" aria-label="Tool scope and honest limits">
+<h2>What this tool does &amp; honest limits</h2>
+<p class="limits-intro">Built as a fast, free alternative to paid rota apps (such as Deputy Lite at $5.50/user/mo with a $30/mo minimum, or When I Work at $2.50–$5/user/mo). Keep these limits in mind:</p>
+<ul class="limits-list">
+<li>No clock-in, attendance tracking, or timesheet approvals.</li>
+<li>No shift swaps, availability requests, or time-off workflows.</li>
+<li>No payroll, overtime rules, or wage cost calculations.</li>
+<li>No automatic notifications or SMS/email reminders (use WhatsApp copy or print).</li>
+<li>Single-browser storage (<code>localStorage</code>) — use <strong>Export JSON</strong> for backups.</li>
+<li>Share links (<code>#r=...</code>) are static read-only snapshots, not live synced calendars.</li>
+</ul>
+</section>
+</main>
+<footer class="site-footer no-print"><div class="container footer-inner"><span>Staff Rota Maker · MIT Licensed · Works 100% offline in your browser.</span></div></footer>
+</body>
+</html>
