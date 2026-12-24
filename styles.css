@@ -108,3 +108,17 @@ body { background:#ffffff; font-size:11px; }
 .rota-table { min-width:0; width:100%; table-layout:auto; }
 .rota-table th, .rota-table td { padding:5px 6px; border-color:#999; }
 }
+/* --- Layout, [hidden], and print patch --- */
+[hidden] { display:none !important; }
+td.staff-cell, td.shift-cell { display:table-cell; vertical-align:top; }
+td.staff-cell .staff-name-input, td.staff-cell .staff-role-input { display:block; width:100%; margin-bottom:5px; }
+td.staff-cell .staff-row-actions, td.staff-cell > button { margin-top:4px; }
+td.shift-cell .shift-top-row, td.shift-cell .time-pair { margin-bottom:5px; }
+td.shift-cell .break-row, td.shift-cell .cell-meta, td.shift-cell .cell-error { margin-top:4px; }
+@media print {
+.rota-table select, .rota-table button, .rota-table .preset-select, .rota-table .off-label, .rota-table .off-toggle, .rota-table .shift-top-row, .rota-table .break-row, .rota-table .staff-row-actions, .rota-table input[type="checkbox"], .rota-table input[type="number"] { display:none !important; }
+.rota-table input[type="text"], .rota-table input[type="time"] { display:block !important; border:0 !important; background:transparent !important; padding:0 !important; font:inherit !important; color:#000 !important; width:auto !important; min-width:0 !important; }
+.rota-table .shift-cell.is-off .time-pair { display:none !important; }
+.rota-table .shift-cell.is-off::after { content:"Off"; color:#555; }
+.rota-table .staff-static-name:not([hidden]), .rota-table .staff-static-role:not([hidden]), .rota-table .staff-readonly-name:not([hidden]), .rota-table .staff-readonly-role:not([hidden]), .rota-table .readonly-shift:not([hidden]), .rota-table .print-shift-text:not([hidden]) { display:block !important; }
+}
